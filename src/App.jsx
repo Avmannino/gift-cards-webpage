@@ -23,9 +23,9 @@ const benefits = [
   },
   {
     icon: ClipboardCheck,
-    title: "Simple to Request",
+    title: "Easy to Purchase",
     description:
-      "Submit your request and our team will follow up to finalize your purchase.",
+      "Simply stop by our front desk and our staff will take care of the rest.",
   },
 ];
 

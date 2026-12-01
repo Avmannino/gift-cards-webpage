@@ -348,8 +348,17 @@
 }
 
 .section-heading.centered {
+  max-width: none;
+
   text-align: center;
   margin: 0 auto 48px;
+}
+
+/* Desktop: keep the subtext on a single line */
+@media (min-width: 1051px) {
+  .section-heading.centered p {
+    white-space: nowrap;
+  }
 }
 
 .section-heading h2 {
