@@ -12,41 +12,9 @@
   margin: 0 auto;
 }
 
-.primary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-
-  min-height: 56px;
-  padding: 16px 26px;
-
-  color: white;
-  background: var(--primary);
-
-  border: 1px solid var(--primary);
-  border-radius: 7px;
-
-  font-size: 14px;
-  font-weight: 700;
-
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.primary-button:hover:not(:disabled) {
-  background: var(--primary-dark);
-  border-color: var(--primary-dark);
-
-  transform: translateY(-2px);
-
-  box-shadow: 0 8px 24px rgba(214, 4, 55, 0.2);
-}
-
-.primary-button:disabled {
-  opacity: 0.65;
+/* Keeps a phrase together so it never breaks mid-sentence */
+.no-wrap {
+  white-space: nowrap;
 }
 
 /* =========================================
@@ -57,7 +25,7 @@
   position: relative;
   isolation: isolate;
 
-  padding: 95px 0 115px;
+  padding: 95px 0;
 
   background:
     radial-gradient(
@@ -167,43 +135,12 @@
 .hero-content > p {
   max-width: 490px;
 
-  margin: 28px 0;
+  margin: 28px 0 0;
 
   color: #c4c6cd;
 
   font-size: 16px;
   line-height: 1.85;
-}
-
-.hero-button {
-  min-width: 220px;
-}
-
-.scroll-indicator {
-  position: absolute;
-
-  bottom: 24px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  display: grid;
-  place-items: center;
-
-  width: 36px;
-  height: 36px;
-
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-
-  color: #b2b4bd;
-
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.scroll-indicator:hover {
-  color: white;
-  border-color: white;
 }
 
 /* =========================================
@@ -279,12 +216,16 @@
   transition: transform 0.4s ease;
 }
 
-.gift-card-stack:hover .gift-card-front {
-  transform: rotate(-5deg) translateY(-7px);
-}
+/* Hover effects only on devices with a real pointer, so they
+   don't get "stuck" after a tap on touch screens */
+@media (hover: hover) {
+  .gift-card-stack:hover .gift-card-front {
+    transform: rotate(-5deg) translateY(-7px);
+  }
 
-.gift-card-stack:hover .gift-card-back {
-  transform: translate(8%, -3%) rotate(15deg);
+  .gift-card-stack:hover .gift-card-back {
+    transform: translate(8%, -3%) rotate(15deg);
+  }
 }
 
 .gift-card-pattern {
@@ -458,8 +399,10 @@
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.benefit-card:hover {
-  transform: translateY(-9px);
+@media (hover: hover) {
+  .benefit-card:hover {
+    transform: translateY(-9px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -498,528 +441,76 @@
 }
 
 /* =========================================
-   REQUEST SECTION
+   HOW TO PURCHASE
 ========================================= */
 
-.request-section {
-  background: var(--background);
-  padding: 85px 0 100px;
-
-  border-top: 1px solid #eceef1;
-}
-
-.request-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-
-  gap: 28px;
-  align-items: start;
-}
-
-.form-card,
-.summary-card {
-  background: white;
-
-  border: 1px solid #c4c7ce;
-  border-radius: 12px;
-}
-
-.form-card {
-  padding: 34px;
-}
-
-.form-fieldset,
-.amount-fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.form-section {
-  padding-bottom: 32px;
-  margin-bottom: 30px;
-
-  border-bottom: 1px solid var(--border);
-}
-
-.form-section.last-section {
-  padding-bottom: 0;
-  margin-bottom: 25px;
-  border-bottom: 0;
-}
-
-.form-section-heading {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-
-  margin-bottom: 23px;
-}
-
-.step-number {
-  flex-shrink: 0;
-
-  display: grid;
-  place-items: center;
-
-  width: 38px;
-  height: 38px;
-
-  border-radius: 7px;
-
-  background: var(--primary-light);
-  color: var(--primary);
-
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.form-section-heading h3 {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.form-section-heading p {
-  color: var(--muted);
-
-  font-size: 12px;
-  line-height: 1.6;
-
-  margin-top: 4px;
-}
-
-/* =========================================
-   AMOUNT SELECTOR
-========================================= */
-
-.amount-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 11px;
-}
-
-.amount-option,
-.custom-option {
+.purchase-section {
   position: relative;
+  isolation: isolate;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 60px;
-
-  border: 1px solid #dcdfe4;
-  border-radius: 7px;
-
-  color: var(--text);
-  background: white;
-
-  cursor: pointer;
-
-  transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
-}
-
-.amount-option {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.amount-option input,
-.custom-option input {
-  position: absolute;
-
-  width: 1px;
-  height: 1px;
-
-  opacity: 0;
-}
-
-.amount-option:hover,
-.custom-option:hover {
-  border-color: var(--primary);
-}
-
-.amount-option.selected,
-.custom-option.selected {
-  color: var(--primary);
-  background: var(--primary-light);
-
-  border-color: var(--primary);
-
-  box-shadow: inset 0 0 0 1px var(--primary);
-}
-
-.amount-option:focus-within,
-.custom-option:focus-within {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
-.custom-option {
-  margin-top: 11px;
-
-  min-height: 48px;
-
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.custom-amount-field {
-  margin-top: 17px;
-}
-
-.currency-input {
-  position: relative;
-}
-
-.currency-input > span {
-  position: absolute;
-
-  top: 50%;
-  left: 15px;
-
-  transform: translateY(-50%);
-
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.currency-input input {
-  padding-left: 32px !important;
-}
-
-.quantity-field {
-  margin-top: 23px;
-}
-
-.quantity-field input {
-  max-width: 115px;
-}
-
-/* =========================================
-   FORM FIELDS
-========================================= */
-
-.fields-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 19px 16px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.field label {
-  color: #34363d;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.required {
-  color: var(--primary);
-}
-
-.field input {
-  width: 100%;
-  min-width: 0;
-
-  padding: 13px 14px;
-
-  border: 1px solid #dcdfe4;
-  border-radius: 6px;
-
-  background: #ffffff;
-  color: var(--text);
-
-  font-size: 13px;
-
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
-}
-
-.field input {
-  min-height: 47px;
-}
-
-.field input::placeholder {
-  color: #92959e;
-}
-
-.field input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(214, 4, 55, 0.08);
-}
-
-.field-hint {
-  color: var(--muted);
-
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.honeypot {
-  display: none;
-}
-
-.submit-button {
-  width: 100%;
-}
-
-.form-disclaimer {
-  display: flex;
-  align-items: flex-start;
-
-  gap: 9px;
-
-  color: var(--muted);
-
-  margin-top: 16px;
-}
-
-.form-disclaimer svg {
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.form-disclaimer p {
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-/* =========================================
-   ORDER SUMMARY
-========================================= */
-
-.summary-column {
-  position: sticky;
-  top: 110px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.summary-card {
-  padding: 27px;
-}
-
-.summary-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  margin-bottom: 23px;
-}
-
-.summary-heading svg {
-  color: var(--primary);
-}
-
-.summary-heading h3 {
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.summary-preview {
-  display: flex;
-  justify-content: center;
-
-  padding: 24px;
-
-  background: #f4f5f7;
-  border-radius: 8px;
-
-  margin-bottom: 26px;
-}
-
-.mini-card {
-  width: 100%;
-  max-width: 280px;
-
-  aspect-ratio: 1.65;
-
-  border-radius: 10px;
+  padding: 80px 0;
 
   color: white;
 
+  /* Same red gradient and stripes as the gift card graphic */
   background:
     repeating-linear-gradient(
       130deg,
       transparent 0,
-      transparent 30px,
-      rgba(255, 255, 255, 0.05) 31px,
-      rgba(255, 255, 255, 0.05) 36px
+      transparent 25px,
+      rgba(255, 255, 255, 0.045) 26px,
+      rgba(255, 255, 255, 0.045) 35px
     ),
     linear-gradient(
       135deg,
-      #ed164b,
-      #9b0028
+      #ed164b 0%,
+      #d60437 48%,
+      #8f0025 100%
     );
+}
 
-  padding: 19px;
-
-  position: relative;
-
+.purchase-inner {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-
-  box-shadow: 0 10px 20px rgba(120, 0, 35, 0.16);
-}
-
-.mini-card .card-logo {
-  height: 48px;
-}
-
-.mini-card-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.mini-card-bottom > small {
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: 600;
-}
-
-.mini-card-bottom > strong {
-  font-size: clamp(18px, 2vw, 28px);
-  overflow-wrap: anywhere;
-  font-weight: 700;
-}
-
-.summary-row {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
 
-  font-size: 13px;
+  /* Wide enough for the message to sit on one line on desktop */
+  max-width: 900px;
 
-  margin-bottom: 17px;
+  text-align: center;
 }
 
-.summary-row > span {
-  color: var(--muted);
+.purchase-icon {
+  display: grid;
+  place-items: center;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  margin-bottom: 22px;
 }
 
-.summary-row > strong,
-.summary-total > strong {
-  overflow-wrap: anywhere;
-  text-align: right;
-}
-
-.summary-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-
-  padding: 20px 0;
-
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.summary-total > span {
-  font-size: 12px;
+.purchase-section h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(40px, 4.5vw, 56px);
   font-weight: 700;
+
+  line-height: 1.03;
+  letter-spacing: -0.5px;
 }
 
-.summary-total > strong {
-  color: var(--primary);
+.purchase-section p {
+  color: rgba(255, 255, 255, 0.88);
 
-  font-size: 25px;
-  font-weight: 800;
-}
+  font-size: 16px;
+  line-height: 1.8;
 
-.summary-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-
-  margin-top: 19px;
-
-  color: var(--muted);
-}
-
-.summary-notice svg {
-  flex-shrink: 0;
-  color: var(--primary);
-}
-
-.summary-notice p {
-  font-size: 11px;
-  line-height: 1.75;
-}
-
-/* =========================================
-   SUBMISSION STATUS
-========================================= */
-
-.form-status {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-
-  padding: 18px;
-
-  border-radius: 8px;
-  margin-top: 20px;
-}
-
-.form-status svg {
-  flex-shrink: 0;
-}
-
-.form-status strong {
-  font-size: 14px;
-}
-
-.form-status p {
-  font-size: 12px;
-  line-height: 1.7;
-
-  margin-top: 5px;
-}
-
-.success-status {
-  background: #edf9f1;
-  color: #176b38;
-  border: 1px solid #c4e7d0;
-}
-
-.error-status {
-  background: #fff1f2;
-  color: #a41430;
-  border: 1px solid #f4c7ce;
-}
-
-.spinner {
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  margin-top: 14px;
 }
 
 /* =========================================
@@ -1029,6 +520,10 @@
 @media (max-width: 1050px) {
   .container {
     width: calc(100% - 56px);
+  }
+
+  .hero {
+    padding: 75px 0;
   }
 
   .hero-grid {
@@ -1043,25 +538,50 @@
     min-height: 340px;
   }
 
-  .request-grid {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .form-card {
-    padding: 25px;
-  }
-
-  .summary-card {
-    padding: 22px;
-  }
-
-  .summary-preview {
-    padding: 15px;
+  .benefits-section,
+  .purchase-section {
+    padding: 70px 0;
   }
 
   .benefit-card {
     padding: 23px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+   Three benefit columns get too narrow here,
+   so they stack as horizontal cards instead.
+========================================= */
+
+@media (max-width: 900px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .benefit-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
+    align-items: start;
+  }
+
+  .benefit-icon {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+
+  .benefit-card h3,
+  .benefit-card p {
+    grid-column: 2;
+  }
+
+  .benefit-card h3 {
+    margin-bottom: 6px;
   }
 }
 
@@ -1075,7 +595,7 @@
   }
 
   .hero {
-    padding: 55px 0 65px;
+    padding: 55px 0;
   }
 
   .hero-grid {
@@ -1092,7 +612,7 @@
   }
 
   .hero-content > p {
-    margin: 22px auto;
+    margin: 22px auto 0;
 
     font-size: 14px;
     line-height: 1.8;
@@ -1108,12 +628,8 @@
     max-width: 340px;
   }
 
-  .scroll-indicator {
-    display: none;
-  }
-
   .benefits-section,
-  .request-section {
+  .purchase-section {
     padding: 55px 0;
   }
 
@@ -1131,38 +647,22 @@
   }
 
   .benefits-grid {
-    grid-template-columns: 1fr;
     gap: 13px;
   }
 
-  .benefit-card {
-    padding: 23px;
+  .purchase-section h2 {
+    font-size: 38px;
   }
 
-  .benefit-icon {
-    margin-bottom: 16px;
-  }
-
-  .request-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .summary-column {
-    position: static;
-  }
-
-  .summary-preview {
-    padding: 24px;
-  }
-
-  .form-card {
-    padding: 23px;
+  .purchase-section p {
+    font-size: 14px;
   }
 }
 
 /* =========================================
    SMALL MOBILE DEVICES
+   Headings scale down so they never overflow
+   on the narrowest phones (320px).
 ========================================= */
 
 @media (max-width: 420px) {
@@ -1170,46 +670,25 @@
     width: calc(100% - 30px);
   }
 
-  .form-card {
-    padding: 18px;
-  }
-
   .hero h1 {
-    font-size: 58px;
+    font-size: clamp(44px, 14vw, 58px);
   }
 
-  .amount-grid {
-    gap: 8px;
+  .section-heading h2 {
+    font-size: clamp(34px, 10.5vw, 43px);
   }
 
-  .amount-option {
-    min-height: 53px;
-    font-size: 17px;
+  .purchase-section h2 {
+    font-size: clamp(30px, 9.5vw, 38px);
   }
 
-  .fields-grid {
-    grid-template-columns: 1fr;
+  .benefit-card {
+    padding: 20px;
+    column-gap: 14px;
   }
 
-  .form-section-heading {
-    gap: 11px;
-  }
-
-  .form-section-heading h3 {
-    font-size: 17px;
-  }
-
-  .submit-button {
-    font-size: 12px;
-    padding: 15px 10px;
-    gap: 9px;
-  }
-
-  .summary-total > strong {
-    font-size: 22px;
-  }
-
-  .field input {
-    font-size: 16px;
+  .benefit-icon {
+    width: 46px;
+    height: 46px;
   }
 }
