@@ -164,7 +164,8 @@
   width: 85%;
   max-width: 425px;
 
-  aspect-ratio: 1.65;
+  /* Matches the gift card image (503 x 287) */
+  aspect-ratio: 503 / 287;
 }
 
 .gift-card-front,
@@ -180,26 +181,20 @@
 
 .gift-card-front {
   z-index: 2;
-  container-type: inline-size;
 
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-
-  padding: 8%;
-
-  background: linear-gradient(
-    135deg,
-    #ed164b 0%,
-    #d60437 48%,
-    #8f0025 100%
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0e2148;
 
   transform: rotate(-9deg);
 
   transition: transform 0.4s ease;
+}
+
+.gift-card-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .gift-card-back {
@@ -226,73 +221,6 @@
   .gift-card-stack:hover .gift-card-back {
     transform: translate(8%, -3%) rotate(15deg);
   }
-}
-
-.gift-card-pattern {
-  position: absolute;
-  inset: 0;
-
-  background: repeating-linear-gradient(
-    130deg,
-    transparent 0,
-    transparent 25px,
-    rgba(255, 255, 255, 0.045) 26px,
-    rgba(255, 255, 255, 0.045) 35px
-  );
-
-  pointer-events: none;
-}
-
-.gift-card-front::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  clip-path: polygon(
-    70% 0,
-    100% 0,
-    100% 100%
-  );
-
-  background: rgba(255, 255, 255, 0.06);
-
-  pointer-events: none;
-}
-
-/* Centered in the card. The -43.5% X offset compensates for the
-   transparent space on the right side of the logo image. */
-.card-logo {
-  position: absolute;
-  top: 43%;
-  left: 42%;
-  z-index: 2;
-
-  transform: translate(-43.5%, -50%);
-
-  /* Scales with the card */
-  height: 60%;
-  width: auto;
-}
-
-/* Centered horizontally on the card, below the logo */
-.gift-card-label {
-  position: absolute;
-  top: 80%;
-  left: 50%;
-  z-index: 2;
-
-  transform: translateX(-50%);
-
-  font-family: var(--heading-font);
-  font-size: 6cqw;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-
-  /* Padding offsets the trailing letter-spacing so it centers visually */
-  letter-spacing: 0.15em;
-  padding-left: 0.15em;
 }
 
 .magnetic-strip {
