@@ -331,7 +331,7 @@ function App() {
 
                   <div className="gift-card-face gift-card-message">
                     <div className="gift-card-text">
-                      <h2>Give the Gift of Wings.</h2>
+                      <h2>Unwrap The Excitement</h2>
 
                       <p>
                         Stop By The Front Desk To Get
