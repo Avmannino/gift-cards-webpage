@@ -3,6 +3,7 @@ import {
   Wallet,
   ClipboardCheck,
   Store,
+  CheckCircle2,
 } from "lucide-react";
 
 import giftCardImage from "./assets/gift-card-front.png";
@@ -27,6 +28,23 @@ const benefits = [
     description:
       "Simply stop by our front desk and our staff will take care of the rest.",
   },
+];
+
+const validFor = [
+  "Public Skate",
+  "Cosmic Skate",
+  "Stick & Puck",
+  "Open Hockey",
+  "Adult Hockey League",
+  "In-House Leagues",
+  "Adult Hockey Classes",
+  "Lunchtime Hockey",
+  "Learn to Skate",
+  "Learn to Play",
+  "Pro Shop Products & Services",
+  "Food & Beverage*",
+  "Birthday Parties",
+  "Special Events",
 ];
 
 function App() {
@@ -130,6 +148,38 @@ function App() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* VALID FOR SECTION */}
+
+        <section className="valid-section">
+          <div className="container">
+            <div className="section-heading centered">
+              <h2>Use It Across the Arena.</h2>
+
+              <p>
+                Wings Arena gift cards can be used toward
+                any of the following:
+              </p>
+            </div>
+
+            <ul className="valid-list">
+              {validFor.map((item) => (
+                <li className="valid-item" key={item}>
+                  <CheckCircle2
+                    size={18}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p className="valid-footnote">
+              *Gift cards may not be used for alcohol.
+            </p>
           </div>
         </section>
 

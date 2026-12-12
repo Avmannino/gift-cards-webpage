@@ -378,6 +378,81 @@
 }
 
 /* =========================================
+   VALID FOR
+========================================= */
+
+/* Navy band (matches the gift card artwork) so this reads as its own
+   section between the white benefits and the red front desk sections */
+.valid-section {
+  padding: 85px 0;
+
+  color: white;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 255, 255, 0.06) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      160deg,
+      #14295a 0%,
+      #0e2148 55%,
+      #091735 100%
+    );
+}
+
+.valid-section .section-heading p {
+  color: #c3cad9;
+}
+
+/* Wrapping pills, centered so the last row always looks intentional */
+.valid-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+
+  list-style: none;
+}
+
+.valid-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 20px 13px 16px;
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Brighter red than --primary so it stands out on navy */
+.valid-item svg {
+  flex-shrink: 0;
+  color: #ff527d;
+}
+
+.valid-footnote {
+  margin-top: 28px;
+
+  color: #9aa3b8;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
    HOW TO PURCHASE
 ========================================= */
 
@@ -476,6 +551,7 @@
   }
 
   .benefits-section,
+  .valid-section,
   .purchase-section {
     padding: 70px 0;
   }
@@ -566,8 +642,20 @@
   }
 
   .benefits-section,
+  .valid-section,
   .purchase-section {
     padding: 55px 0;
+  }
+
+  .valid-list {
+    gap: 9px;
+  }
+
+  .valid-item {
+    gap: 8px;
+    padding: 10px 16px 10px 13px;
+
+    font-size: 13px;
   }
 
   .section-heading,
