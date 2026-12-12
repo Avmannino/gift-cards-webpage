@@ -484,6 +484,11 @@
 }
 
 .gift-stage {
+  /* How far left the lid lands once it pops off
+     (% of the lid's width), so it peeks out from
+     behind the gift card */
+  --lid-x: -60%;
+
   position: relative;
 
   width: min(100%, 520px);
@@ -681,8 +686,8 @@
   position: absolute;
   top: 26%;
   bottom: 6%;
-  left: 8%;
-  right: 8%;
+  left: 5%;
+  right: 5%;
 
   display: flex;
   flex-direction: column;
@@ -690,6 +695,17 @@
   justify-content: center;
 
   text-align: center;
+}
+
+.gift-card-logo {
+  display: block;
+
+  height: 15cqw;
+  width: auto;
+
+  margin-bottom: 2cqw;
+
+  transform: translateY(-1.5cqw);
 }
 
 .gift-card-text h2 {
@@ -706,11 +722,12 @@
 .gift-card-text p {
   color: rgba(255, 255, 255, 0.85);
 
-  font-size: 4.4cqw;
+  /* Sized so the whole line fits on one row of the card */
+  font-size: 3.8cqw;
   font-weight: 600;
 
   line-height: 1.35;
-  text-wrap: balance;
+  white-space: nowrap;
 
   margin-top: 2.5cqw;
 }
@@ -754,11 +771,11 @@
   }
 
   72% {
-    transform: translate(-13%, -212%) rotate(-28deg);
+    transform: translate(var(--lid-x), -212%) rotate(-28deg);
   }
 
   100% {
-    transform: translate(-13%, -200%) rotate(-26deg);
+    transform: translate(var(--lid-x), -200%) rotate(-26deg);
   }
 }
 
@@ -798,7 +815,7 @@
   }
 
   .purchase-section .gift-lid {
-    transform: translate(-13%, -200%) rotate(-26deg);
+    transform: translate(var(--lid-x), -200%) rotate(-26deg);
   }
 
   .purchase-section .gift-card-rise {
@@ -962,6 +979,11 @@
 
   .benefits-grid {
     gap: 13px;
+  }
+
+  /* Less room beside the box on phones */
+  .gift-stage {
+    --lid-x: -50%;
   }
 }
 

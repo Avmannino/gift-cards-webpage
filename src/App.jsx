@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import giftCardImage from "./assets/gift-card-front.png";
+import wingsLogo from "./assets/wings-logo.png";
 import "./App.css";
 
 const benefits = [
@@ -331,6 +332,12 @@ function App() {
 
                   <div className="gift-card-face gift-card-message">
                     <div className="gift-card-text">
+                      <img
+                        src={wingsLogo}
+                        alt="Wings Arena"
+                        className="gift-card-logo"
+                      />
+
                       <h2>Unwrap The Excitement!</h2>
 
                       <p>
