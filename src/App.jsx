@@ -1,8 +1,8 @@
+import { useEffect, useRef, useState } from "react";
 import {
   Gift,
   Wallet,
   ClipboardCheck,
-  Store,
   CheckCircle2,
 } from "lucide-react";
 
@@ -48,6 +48,36 @@ const validFor = [
 ];
 
 function App() {
+  const giftStageRef = useRef(null);
+
+  // Open the gift box the first time it scrolls into view.
+  // Browsers without IntersectionObserver just show it opened.
+  const [giftOpen, setGiftOpen] = useState(
+    () => typeof IntersectionObserver === "undefined"
+  );
+
+  useEffect(() => {
+    const stage = giftStageRef.current;
+
+    if (!stage || giftOpen) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setGiftOpen(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.6 }
+    );
+
+    observer.observe(stage);
+
+    return () => observer.disconnect();
+  }, [giftOpen]);
+
   return (
     <div className="site-wrapper">
       <main>
@@ -156,7 +186,7 @@ function App() {
         <section className="valid-section">
           <div className="container">
             <div className="section-heading centered">
-              <h2>Use It Across the Arena.</h2>
+              <h2>Your Gift Goes Further.</h2>
 
               <p>
                 Wings Arena gift cards can be used toward
@@ -185,21 +215,135 @@ function App() {
 
         {/* HOW TO PURCHASE SECTION */}
 
-        <section className="purchase-section">
-          <div className="container purchase-inner">
-            <div className="purchase-icon">
-              <Store size={28} strokeWidth={1.8} />
+        <section
+          className={`purchase-section${giftOpen ? " is-open" : ""}`}
+        >
+          <div className="container">
+            <div className="gift-stage" ref={giftStageRef}>
+              <div className="gift-shadow" aria-hidden="true" />
+
+              {/* Lid with the bow; pops off first */}
+              <div className="gift-lid" aria-hidden="true">
+                <svg
+                  className="gift-bow"
+                  viewBox="10 16 220 94"
+                >
+                  <defs>
+                    <linearGradient id="bow-sheen" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#ff5a7a" />
+                      <stop offset="45%" stopColor="#e3093f" />
+                      <stop offset="100%" stopColor="#9c0022" />
+                    </linearGradient>
+
+                    <linearGradient id="bow-inside" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#5c0014" />
+                      <stop offset="100%" stopColor="#8f0025" />
+                    </linearGradient>
+
+                    <linearGradient id="bow-tail" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#b8002c" />
+                      <stop offset="100%" stopColor="#e3093f" />
+                    </linearGradient>
+
+                    <linearGradient id="bow-knot" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#b8002c" />
+                      <stop offset="50%" stopColor="#ff4d6d" />
+                      <stop offset="100%" stopColor="#b8002c" />
+                    </linearGradient>
+                  </defs>
+
+                  <g stroke="#8a001f" strokeWidth="1.2">
+                    {/* Tails */}
+                    <path
+                      fill="url(#bow-tail)"
+                      d="M112,74 C106,84 98,94 88,104 L97,102 L100,109 C108,99 116,90 126,78 Z"
+                    />
+                    <path
+                      fill="url(#bow-tail)"
+                      d="M128,74 C134,84 142,94 152,104 L143,102 L140,109 C132,99 124,90 114,78 Z"
+                    />
+
+                    {/* Left loop (darker opening is the inside of the ribbon) */}
+                    <path
+                      fill="url(#bow-sheen)"
+                      d="M112,64 C96,40 60,18 34,26 C12,33 10,62 30,74 C50,86 88,80 112,76 Z"
+                    />
+                    <path
+                      fill="url(#bow-inside)"
+                      d="M104,66 C90,48 62,34 44,38 C28,42 28,60 42,66 C58,73 86,72 104,70 Z"
+                    />
+
+                    {/* Right loop */}
+                    <path
+                      fill="url(#bow-sheen)"
+                      d="M128,64 C144,40 180,18 206,26 C228,33 230,62 210,74 C190,86 152,80 128,76 Z"
+                    />
+                    <path
+                      fill="url(#bow-inside)"
+                      d="M136,66 C150,48 178,34 196,38 C212,42 212,60 198,66 C182,73 154,72 136,70 Z"
+                    />
+
+                    {/* Knot */}
+                    <rect
+                      fill="url(#bow-knot)"
+                      x="107"
+                      y="58"
+                      width="26"
+                      height="24"
+                      rx="7"
+                    />
+                  </g>
+
+                  {/* Satin highlights along the top of each loop */}
+                  <g
+                    fill="none"
+                    stroke="#ffd0da"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    opacity="0.6"
+                  >
+                    <path d="M100,52 C84,38 60,30 44,32" />
+                    <path d="M140,52 C156,38 180,30 196,32" />
+                  </g>
+
+                  {/* Folds where the ribbon wraps the knot */}
+                  <g
+                    fill="none"
+                    stroke="#8a001f"
+                    strokeWidth="1.2"
+                    opacity="0.7"
+                  >
+                    <path d="M113,60 C111,66 111,74 113,80" />
+                    <path d="M127,60 C129,66 129,74 127,80" />
+                  </g>
+                </svg>
+              </div>
+
+              {/* Gift card: rises out, comes forward, flips to the message */}
+              <div className="gift-card-rise">
+                <div className="gift-card-flip">
+                  <div
+                    className="gift-card-face gift-card-cover"
+                    aria-hidden="true"
+                  >
+                    <img src={giftCardImage} alt="" />
+                  </div>
+
+                  <div className="gift-card-face gift-card-message">
+                    <div className="gift-card-text">
+                      <h2>Give the Gift of Wings.</h2>
+
+                      <p>
+                        Stop By The Front Desk To Get
+                        Yours Today
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="gift-box" aria-hidden="true" />
             </div>
-
-            <h2>Visit Our Front Desk</h2>
-
-            <p>
-              To purchase a Wings Arena gift card, please
-              visit our front desk.{" "}
-              <span className="no-wrap">
-                Our staff will be happy to help.
-              </span>
-            </p>
           </div>
         </section>
       </main>

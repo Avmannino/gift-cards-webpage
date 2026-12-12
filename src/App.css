@@ -12,11 +12,6 @@
   margin: 0 auto;
 }
 
-/* Keeps a phrase together so it never breaks mid-sentence */
-.no-wrap {
-  white-space: nowrap;
-}
-
 /* =========================================
    HERO
 ========================================= */
@@ -403,7 +398,12 @@
 }
 
 .valid-section .section-heading p {
-  color: #c3cad9;
+  color: white;
+
+  font-size: 19px;
+  font-weight: 500;
+
+  margin-top: 16px;
 }
 
 /* Wrapping pills, centered so the last row always looks intentional */
@@ -448,21 +448,21 @@
 
   color: #9aa3b8;
 
-  font-size: 12px;
+  font-size: 14px;
   text-align: center;
 }
 
 /* =========================================
-   HOW TO PURCHASE
+   HOW TO PURCHASE: GIFT BOX REVEAL
+   Plays once when the box scrolls into view:
+   the lid pops off, a gift card rises out of the
+   box, comes toward the viewer and flips over to
+   show the message. Every size is a % of the
+   square stage, so it scales from desktop to mobile.
 ========================================= */
 
 .purchase-section {
-  position: relative;
-  isolation: isolate;
-
-  padding: 80px 0;
-
-  color: white;
+  padding: 80px 0 90px;
 
   /* Same red gradient and stripes as the gift card graphic */
   background:
@@ -479,50 +479,335 @@
       #d60437 48%,
       #8f0025 100%
     );
+
+  overflow-x: clip;
 }
 
-.purchase-inner {
+.gift-stage {
+  position: relative;
+
+  width: min(100%, 520px);
+  aspect-ratio: 1 / 1;
+
+  margin: 0 auto;
+}
+
+/* Soft floor shadow under the box */
+.gift-shadow {
+  position: absolute;
+  left: 12%;
+  bottom: -4%;
+
+  width: 76%;
+  height: 8%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.3) 0%,
+    transparent 70%
+  );
+}
+
+/* Box front. Sits above the card so the card is hidden
+   inside until it rises past the top edge. */
+.gift-box {
+  position: absolute;
+  z-index: 3;
+  left: 20%;
+  bottom: 0;
+
+  width: 60%;
+  height: 46%;
+
+  border-radius: 0 0 4px 4px;
+
+  background: linear-gradient(
+    90deg,
+    #fbfbfb 0%,
+    #f1f1f1 55%,
+    #e3e3e3 100%
+  );
+
+  box-shadow:
+    inset 0 12px 10px -12px rgba(0, 0, 0, 0.3),
+    0 2px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Lid. Below the card so the card passes in front of it. */
+.gift-lid {
+  position: absolute;
+  z-index: 1;
+  left: 17%;
+  bottom: 46%;
+
+  width: 66%;
+  height: 11%;
+
+  border-radius: 3px;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f4f4f4 60%,
+    #e2e2e2 100%
+  );
+
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Red ribbon down the box front and across the lid */
+.gift-box::before,
+.gift-lid::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    90deg,
+    #b8002c 0%,
+    #e3093f 18%,
+    #f0174d 50%,
+    #e3093f 82%,
+    #b8002c 100%
+  );
+}
+
+.gift-box::before {
+  width: 19%;
+}
+
+.gift-lid::before {
+  width: 17.3%;
+}
+
+/* Bow rides on top of the lid; its tails drape over the lid */
+.gift-bow {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+
+  width: 63.6%;
+  height: auto;
+
+  transform: translate(-50%, 29.8%);
+
+  /* Stronger shadow so the red bow stands out on the red background */
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+
+/* Gift card. Positioned at its final spot; the closed
+   state shrinks it and moves it down inside the box. */
+.gift-card-rise {
+  position: absolute;
+  z-index: 2;
+  left: 10%;
+  bottom: 49.2%;
+
+  width: 80%;
+  aspect-ratio: 503 / 287;
+
+  perspective: 1400px;
+
+  transform: translateY(107.3%) scale(0.65);
+}
+
+.gift-card-flip {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+}
+
+.gift-card-face {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 3.6% / 6.3%;
+  overflow: hidden;
+
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  box-shadow: 0 18px 40px rgba(14, 33, 72, 0.35);
+}
+
+.gift-card-cover img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* Back of the card with the message */
+.gift-card-message {
+  container-type: inline-size;
+
+  color: white;
+
+  background: linear-gradient(
+    145deg,
+    #1a3266 0%,
+    #0e2148 55%,
+    #091735 100%
+  );
+
+  transform: rotateY(180deg);
+}
+
+/* Magnetic strip */
+.gift-card-message::before {
+  content: "";
+
+  position: absolute;
+  top: 9%;
+  left: 0;
+  right: 0;
+
+  height: 14%;
+
+  background: #04081a;
+}
+
+.gift-card-text {
+  position: absolute;
+  top: 26%;
+  bottom: 6%;
+  left: 8%;
+  right: 8%;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  /* Wide enough for the message to sit on one line on desktop */
-  max-width: 900px;
+  justify-content: center;
 
   text-align: center;
 }
 
-.purchase-icon {
-  display: grid;
-  place-items: center;
-
-  width: 60px;
-  height: 60px;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-
-  margin-bottom: 22px;
-}
-
-.purchase-section h2 {
+.gift-card-text h2 {
   font-family: var(--heading-font);
-  font-size: clamp(40px, 4.5vw, 56px);
+  font-size: 9cqw;
   font-weight: 700;
 
-  line-height: 1.03;
-  letter-spacing: -0.5px;
+  line-height: 1.05;
+  letter-spacing: -0.3px;
+
+  text-wrap: balance;
 }
 
-.purchase-section p {
-  color: rgba(255, 255, 255, 0.88);
+.gift-card-text p {
+  color: rgba(255, 255, 255, 0.85);
 
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 4.4cqw;
+  font-weight: 600;
 
-  margin-top: 14px;
+  line-height: 1.35;
+  text-wrap: balance;
+
+  margin-top: 2.5cqw;
+}
+
+/* ---------- Animation (starts when .is-open is added) ---------- */
+
+.purchase-section.is-open .gift-lid {
+  animation: gift-lid-pop 1.4s ease-out 0.15s both;
+}
+
+.purchase-section.is-open .gift-card-rise {
+  animation: gift-card-rise 1.8s 1.05s both;
+}
+
+.purchase-section.is-open .gift-card-flip {
+  animation: gift-card-flip 0.9s cubic-bezier(0.45, 0, 0.25, 1) 2.95s both;
+}
+
+/* Jiggles as if something is pushing from inside,
+   then pops up and off to the upper left */
+@keyframes gift-lid-pop {
+  0% {
+    transform: none;
+  }
+
+  8% {
+    transform: translateY(-14%) rotate(-2deg);
+  }
+
+  16% {
+    transform: none;
+  }
+
+  24% {
+    transform: translateY(-10%) rotate(2deg);
+  }
+
+  32% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  72% {
+    transform: translate(-13%, -212%) rotate(-28deg);
+  }
+
+  100% {
+    transform: translate(-13%, -200%) rotate(-26deg);
+  }
+}
+
+/* Rises out of the box, then comes toward the screen */
+@keyframes gift-card-rise {
+  0% {
+    transform: translateY(107.3%) scale(0.65);
+    animation-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1);
+  }
+
+  50% {
+    transform: translateY(19.7%) scale(0.65);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes gift-card-flip {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Reduced motion: show the opened box with the message right away */
+@media (prefers-reduced-motion: reduce) {
+  .purchase-section .gift-lid,
+  .purchase-section .gift-card-rise,
+  .purchase-section .gift-card-flip {
+    animation: none !important;
+  }
+
+  .purchase-section .gift-lid {
+    transform: translate(-13%, -200%) rotate(-26deg);
+  }
+
+  .purchase-section .gift-card-rise {
+    transform: none;
+  }
+
+  .purchase-section .gift-card-flip {
+    transform: rotateY(180deg);
+  }
 }
 
 /* =========================================
@@ -671,16 +956,12 @@
     font-size: 13px;
   }
 
+  .valid-section .section-heading p {
+    font-size: 16px;
+  }
+
   .benefits-grid {
     gap: 13px;
-  }
-
-  .purchase-section h2 {
-    font-size: 38px;
-  }
-
-  .purchase-section p {
-    font-size: 14px;
   }
 }
 
@@ -701,10 +982,6 @@
 
   .section-heading h2 {
     font-size: clamp(34px, 10.5vw, 43px);
-  }
-
-  .purchase-section h2 {
-    font-size: clamp(30px, 9.5vw, 38px);
   }
 
   .benefit-card {
