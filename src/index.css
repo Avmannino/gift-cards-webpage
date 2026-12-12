@@ -26,18 +26,69 @@
   --heading-font: "Barlow Condensed", Arial, sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-body {
+/* =========================================
+   WIX AUTO-HEIGHT SUPPORT
+========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+
+  height: auto;
+  min-height: 0;
+
   margin: 0;
-  min-width: 320px;
+  padding: 0;
 }
+
+html,
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+#root {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  height: auto;
+  min-height: 0;
+}
+
+/*
+  Allow the Gift Cards page to grow
+  and shrink according to its actual
+  content rather than the iframe height.
+*/
+
+#root .site-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  height: auto;
+  min-height: 0;
+}
+
+/* =========================================
+   GLOBAL ELEMENTS
+========================================= */
 
 button,
 input,
